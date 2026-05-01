@@ -1,0 +1,128 @@
+# ============================================================
+# Esempio 2: Rubrica Telefonica con Database
+# Dimostra: database SQLite, classi, metodi, CRUD completo
+# ============================================================
+
+importa database
+
+# Classe per gestire la rubrica
+classe Rubrica
+    funzione inizio(sestesso, percorso_db)
+        sestesso.db = database.connetti(percorso_db)
+        sestesso._crea_tabella()
+        stampa("Rubrica aperta: " + percorso_db)
+    fine
+
+    funzione _crea_tabella(sestesso)
+        sestesso.db.crea_tabella("contatti", {
+            "id":       "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "nome":     "TEXT NOT NULL",
+            "cognome":  "TEXT NOT NULL",
+            "telefono": "TEXT",
+            "email":    "TEXT",
+            "note":     "TEXT"
+        })
+    fine
+
+    funzione aggiungi(sestesso, nome, cognome, telefono, email, note)
+        variabile id_nuovo = sestesso.db.inserisci("contatti", {
+            "nome":     nome,
+            "cognome":  cognome,
+            "telefono": telefono,
+            "email":    email,
+            "note":     note
+        })
+        stampa("Contatto aggiunto con ID: " + testo(id_nuovo))
+        ritorna id_nuovo
+    fine
+
+    funzione cerca(sestesso, termine)
+        variabile risultati = sestesso.db.interroga(
+            "SELECT * FROM contatti WHERE nome LIKE ? OR cognome LIKE ? OR telefono LIKE ?",
+            ["%" + termine + "%", "%" + termine + "%", "%" + termine + "%"]
+        )
+        ritorna risultati
+    fine
+
+    funzione tutti(sestesso)
+        ritorna sestesso.db.interroga("SELECT * FROM contatti ORDER BY cognome, nome")
+    fine
+
+    funzione elimina(sestesso, id_contatto)
+        variabile rimossi = sestesso.db.elimina("contatti", "id = ?", [id_contatto])
+        se rimossi > 0 allora
+            stampa("Contatto eliminato.")
+        altrimenti
+            stampa("Contatto non trovato.")
+        fine
+    fine
+
+    funzione aggiorna_telefono(sestesso, id_contatto, nuovo_telefono)
+        sestesso.db.aggiorna("contatti", {"telefono": nuovo_telefono}, "id = ?", [id_contatto])
+        stampa("Telefono aggiornato.")
+    fine
+
+    funzione mostra_contatto(sestesso, contatto)
+        stampa("─────────────────────────────")
+        stampa("ID:       " + testo(contatto["id"]))
+        stampa("Nome:     " + testo(contatto["nome"]) + " " + testo(contatto["cognome"]))
+        stampa("Telefono: " + testo(contatto["telefono"]))
+        stampa("Email:    " + testo(contatto["email"]))
+        se contatto["note"] != nulla allora
+            stampa("Note:     " + testo(contatto["note"]))
+        fine
+    fine
+
+    funzione chiudi(sestesso)
+        sestesso.db.chiudi()
+        stampa("Rubrica chiusa.")
+    fine
+fine
+
+# ── Programma principale ──────────────────────────────────
+
+variabile rubrica = nuovo Rubrica("rubrica.db")
+
+# Aggiunge alcuni contatti di esempio
+stampa("")
+stampa("=== Aggiunta contatti di esempio ===")
+rubrica.aggiungi("Marco", "Rossi", "333-1234567", "marco.rossi@email.it", "Amico del liceo")
+rubrica.aggiungi("Giulia", "Bianchi", "347-9876543", "giulia.bianchi@email.it", "Collega di università")
+rubrica.aggiungi("Luca", "Verdi", "320-5551234", "luca.verdi@email.it", nulla)
+rubrica.aggiungi("Sofia", "Neri", "389-7778899", "sofia.neri@email.it", "Professoressa di matematica")
+
+# Mostra tutti i contatti
+stampa("")
+stampa("=== Tutti i contatti ===")
+variabile contatti = rubrica.tutti()
+per contatto in contatti
+    rubrica.mostra_contatto(contatto)
+fine
+
+# Ricerca
+stampa("")
+stampa("=== Ricerca 'Rossi' ===")
+variabile trovati = rubrica.cerca("Rossi")
+stampa("Trovati: " + testo(lunghezza(trovati)) + " contatto/i")
+per c in trovati
+    rubrica.mostra_contatto(c)
+fine
+
+# Aggiornamento
+stampa("")
+stampa("=== Aggiornamento telefono di Marco Rossi ===")
+rubrica.aggiorna_telefono(1, "333-9999999")
+
+# Verifica aggiornamento
+variabile aggiornato = rubrica.cerca("Marco")
+per c in aggiornato
+    rubrica.mostra_contatto(c)
+fine
+
+# Statistiche
+stampa("")
+stampa("=== Statistiche ===")
+variabile tutti_contatti = rubrica.tutti()
+stampa("Totale contatti: " + testo(lunghezza(tutti_contatti)))
+
+rubrica.chiudi()

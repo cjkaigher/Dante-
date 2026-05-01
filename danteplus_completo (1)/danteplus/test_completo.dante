@@ -1,0 +1,249 @@
+# test_completo.dante — Test di tutte le funzionalità di Dante+
+
+stampa("=== TEST DANTE+ — Verifica Funzionalità ===")
+stampa("")
+
+# ── Test 1: Variabili e tipi ──────────────────────────────
+stampa("--- Test 1: Variabili e Tipi ---")
+variabile intero_val = 42
+variabile decimale_val = 3.14
+variabile testo_val = "Dante+"
+variabile booleano_vero = vero
+variabile booleano_falso = falso
+variabile nulla_val = nulla
+stampa("Intero: " + testo(intero_val))
+stampa("Decimale: " + testo(decimale_val))
+stampa("Testo: " + testo_val)
+stampa("Booleano vero: " + testo(booleano_vero))
+stampa("Booleano falso: " + testo(booleano_falso))
+stampa("Nulla: " + testo(nulla_val))
+stampa("OK")
+stampa("")
+
+# ── Test 2: Operatori ─────────────────────────────────────
+stampa("--- Test 2: Operatori ---")
+stampa("5 + 3 = " + testo(5 + 3))
+stampa("10 - 4 = " + testo(10 - 4))
+stampa("6 * 7 = " + testo(6 * 7))
+stampa("15 / 4 = " + testo(15 / 4))
+stampa("15 // 4 = " + testo(15 // 4))
+stampa("17 % 5 = " + testo(17 % 5))
+stampa("2 ** 10 = " + testo(2 ** 10))
+stampa("OK")
+stampa("")
+
+# ── Test 3: Condizioni ────────────────────────────────────
+stampa("--- Test 3: Condizioni ---")
+variabile x = 15
+se x > 10 allora
+    stampa("x è maggiore di 10")
+altrimenti
+    stampa("x non è maggiore di 10")
+fine
+
+se x == 15 e x < 20 allora
+    stampa("x è 15 e minore di 20")
+fine
+
+se x == 5 o x == 15 allora
+    stampa("x è 5 oppure 15")
+fine
+
+se non (x == 0) allora
+    stampa("x non è zero")
+fine
+stampa("OK")
+stampa("")
+
+# ── Test 4: Cicli ─────────────────────────────────────────
+stampa("--- Test 4: Cicli ---")
+variabile totale = 0
+per i da 1 a 10
+    totale = totale + i
+fine
+stampa("Somma da 1 a 10 = " + testo(totale))
+
+variabile contatore = 0
+mentre contatore < 5
+    contatore = contatore + 1
+fine
+stampa("Contatore finale: " + testo(contatore))
+
+variabile lista_test = ["a", "b", "c", "d"]
+variabile unita = ""
+per elem in lista_test
+    unita = unita + elem
+fine
+stampa("Lista unita: " + unita)
+stampa("OK")
+stampa("")
+
+# ── Test 5: Funzioni ──────────────────────────────────────
+stampa("--- Test 5: Funzioni ---")
+funzione fattoriale(n)
+    se n <= 1 allora
+        ritorna 1
+    fine
+    ritorna n * fattoriale(n - 1)
+fine
+
+stampa("5! = " + testo(fattoriale(5)))
+stampa("10! = " + testo(fattoriale(10)))
+
+funzione saluta(nome, formale = falso)
+    se formale allora
+        ritorna "Buongiorno, " + nome + "."
+    altrimenti
+        ritorna "Ciao " + nome + "!"
+    fine
+fine
+
+stampa(saluta("Mario"))
+stampa(saluta("Professoressa", vero))
+stampa("OK")
+stampa("")
+
+# ── Test 6: Liste ─────────────────────────────────────────
+stampa("--- Test 6: Liste ---")
+variabile numeri = [3, 1, 4, 1, 5, 9, 2, 6]
+numeri.aggiungi(7)
+stampa("Lista: " + testo(numeri))
+stampa("Lunghezza: " + testo(lunghezza(numeri)))
+stampa("Ordinata: " + testo(ordina(numeri)))
+stampa("Minimo: " + testo(minimo(numeri)))
+stampa("Massimo: " + testo(massimo(numeri)))
+stampa("Somma: " + testo(somma(numeri)))
+stampa("3 in lista: " + testo(3 in numeri))
+stampa("OK")
+stampa("")
+
+# ── Test 7: Dizionari ─────────────────────────────────────
+stampa("--- Test 7: Dizionari ---")
+variabile persona = {"nome": "Giulia", "eta": 22, "citta": "Milano"}
+stampa("Nome: " + testo(persona["nome"]))
+stampa("Età: " + testo(persona["eta"]))
+persona["professione"] = "Studentessa"
+stampa("Chiavi: " + testo(persona.chiavi()))
+stampa("OK")
+stampa("")
+
+# ── Test 8: Classi e OOP ──────────────────────────────────
+stampa("--- Test 8: Classi e OOP ---")
+classe Forma
+    funzione inizio(sestesso, nome)
+        sestesso.nome = nome
+    fine
+    
+    funzione area(sestesso)
+        ritorna 0
+    fine
+    
+    funzione descrivi(sestesso)
+        stampa(sestesso.nome + " con area = " + testo(sestesso.area()))
+    fine
+fine
+
+classe Rettangolo eredita Forma
+    funzione inizio(sestesso, larghezza, altezza)
+        sestesso.nome = "Rettangolo"
+        sestesso.larghezza = larghezza
+        sestesso.altezza = altezza
+    fine
+    
+    funzione area(sestesso)
+        ritorna sestesso.larghezza * sestesso.altezza
+    fine
+fine
+
+classe Cerchio eredita Forma
+    funzione inizio(sestesso, raggio)
+        sestesso.nome = "Cerchio"
+        sestesso.raggio = raggio
+    fine
+    
+    funzione area(sestesso)
+        ritorna 3.14159 * sestesso.raggio ** 2
+    fine
+fine
+
+variabile rett = nuovo Rettangolo(5, 3)
+variabile cerchio = nuovo Cerchio(4)
+rett.descrivi()
+cerchio.descrivi()
+stampa("OK")
+stampa("")
+
+# ── Test 9: Gestione Errori ───────────────────────────────
+stampa("--- Test 9: Gestione Errori ---")
+prova
+    variabile risultato = 10 / 0
+cattura errore come e
+    stampa("Errore catturato: " + testo(e))
+infine
+    stampa("Blocco infine eseguito.")
+fine
+
+prova
+    lancia "Errore personalizzato di test"
+cattura errore come e
+    stampa("Errore lanciato e catturato: " + testo(e))
+fine
+stampa("OK")
+stampa("")
+
+# ── Test 10: Modulo Matematica ────────────────────────────
+stampa("--- Test 10: Modulo Matematica ---")
+importa matematica
+stampa("Pi greco: " + testo(arrotonda(matematica.pi, 5)))
+stampa("Radice di 144: " + testo(matematica.radice(144)))
+stampa("Seno di 90°: " + testo(arrotonda(matematica.seno(matematica.radianti(90)), 4)))
+stampa("Fattoriale di 7: " + testo(matematica.fattoriale(7)))
+stampa("7 è primo: " + testo(matematica.e_primo(7)))
+stampa("8 è primo: " + testo(matematica.e_primo(8)))
+stampa("OK")
+stampa("")
+
+# ── Test 11: Modulo Testo ─────────────────────────────────
+stampa("--- Test 11: Modulo Testo ---")
+importa testo
+variabile frase = "  Il Linguaggio Dante+  "
+stampa("Originale: '" + frase + "'")
+stampa("Tagliato: '" + testo.taglia(frase) + "'")
+stampa("Maiuscolo: " + testo.maiuscolo(frase.taglia()))
+stampa("Parole: " + testo.dividi(frase.taglia()).unisci(", "))
+stampa("Lunghezza:", lunghezza(frase.taglia()))
+stampa("OK")
+stampa("")
+
+# ── Test 12: Modulo File ──────────────────────────────────
+stampa("--- Test 12: Modulo File ---")
+importa file
+variabile percorso_test = "/tmp/test_dante.txt"
+file.scrivi(percorso_test, "Prima riga\nSeconda riga\nTerza riga")
+variabile contenuto = file.leggi(percorso_test)
+stampa("File scritto e letto:")
+stampa(contenuto)
+variabile righe = file.leggi_righe(percorso_test)
+stampa("Numero di righe:", lunghezza(righe))
+file.elimina(percorso_test)
+stampa("File eliminato:", non file.esiste(percorso_test))
+stampa("OK")
+stampa("")
+
+# ── Test 13: Modulo Tempo ─────────────────────────────────
+stampa("--- Test 13: Modulo Tempo ---")
+importa tempo
+stampa("Data corrente: " + tempo.formato_data())
+stampa("Ora corrente: " + tempo.formato_ora())
+variabile adesso = tempo.adesso()
+stampa("Anno:", adesso["anno"])
+stampa("Mese: " + tempo.nome_mese(adesso["mese"]))
+stampa("Giorno:", adesso["giorno"])
+stampa("OK")
+stampa("")
+
+# ── Riepilogo ─────────────────────────────────────────────
+stampa("╔══════════════════════════════════════════╗")
+stampa("║  TUTTI I TEST SUPERATI CON SUCCESSO!     ║")
+stampa("║  Dante+ funziona correttamente.          ║")
+stampa("╚══════════════════════════════════════════╝")

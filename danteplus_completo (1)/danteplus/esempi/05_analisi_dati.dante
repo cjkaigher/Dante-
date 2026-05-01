@@ -1,0 +1,216 @@
+# ============================================================
+# Esempio 5: Analisi Statistica di Dati
+# Dimostra: file CSV, matematica, liste, dizionari, classi
+# ============================================================
+
+importa matematica
+importa file
+importa lista
+importa testo
+
+# Classe per l'analisi statistica
+classe AnalisStatistica
+    funzione inizio(sestesso, dati)
+        sestesso.dati = dati
+        sestesso.n = lunghezza(dati)
+    fine
+
+    funzione media(sestesso)
+        se sestesso.n == 0 allora
+            ritorna 0
+        fine
+        ritorna somma(sestesso.dati) / sestesso.n
+    fine
+
+    funzione mediana(sestesso)
+        se sestesso.n == 0 allora
+            ritorna 0
+        fine
+        variabile ordinati = ordina(sestesso.dati)
+        variabile centro = sestesso.n // 2
+        se sestesso.n % 2 == 0 allora
+            ritorna (ordinati[centro - 1] + ordinati[centro]) / 2
+        altrimenti
+            ritorna ordinati[centro]
+        fine
+    fine
+
+    funzione varianza(sestesso)
+        se sestesso.n < 2 allora
+            ritorna 0
+        fine
+        variabile m = sestesso.media()
+        variabile scarti = mappa(funzione(x) ritorna (x - m) ** 2 fine, sestesso.dati)
+        ritorna somma(scarti) / (sestesso.n - 1)
+    fine
+
+    funzione deviazione_standard(sestesso)
+        ritorna matematica.radice(sestesso.varianza())
+    fine
+
+    funzione minimo(sestesso)
+        ritorna minimo(sestesso.dati)
+    fine
+
+    funzione massimo(sestesso)
+        ritorna massimo(sestesso.dati)
+    fine
+
+    funzione intervallo(sestesso)
+        ritorna sestesso.massimo() - sestesso.minimo()
+    fine
+
+    funzione percentile(sestesso, p)
+        se sestesso.n == 0 allora
+            ritorna 0
+        fine
+        variabile ordinati = ordina(sestesso.dati)
+        variabile indice = (p / 100) * (sestesso.n - 1)
+        variabile indice_basso = intero(indice)
+        variabile indice_alto = indice_basso + 1
+        se indice_alto >= sestesso.n allora
+            ritorna ordinati[sestesso.n - 1]
+        fine
+        variabile fraz = indice - indice_basso
+        ritorna ordinati[indice_basso] + fraz * (ordinati[indice_alto] - ordinati[indice_basso])
+    fine
+
+    funzione riepilogo(sestesso)
+        ritorna {
+            "n":                  sestesso.n,
+            "media":              arrotonda(sestesso.media(), 2),
+            "mediana":            arrotonda(sestesso.mediana(), 2),
+            "deviazione_standard":arrotonda(sestesso.deviazione_standard(), 2),
+            "varianza":           arrotonda(sestesso.varianza(), 2),
+            "minimo":             sestesso.minimo(),
+            "massimo":            sestesso.massimo(),
+            "intervallo":         sestesso.intervallo(),
+            "q1":                 arrotonda(sestesso.percentile(25), 2),
+            "q3":                 arrotonda(sestesso.percentile(75), 2)
+        }
+    fine
+fine
+
+# Funzione per creare un istogramma ASCII
+funzione istogramma_ascii(dati, n_classi, titolo)
+    variabile min_val = minimo(dati)
+    variabile max_val = massimo(dati)
+    variabile ampiezza = (max_val - min_val) / n_classi
+    
+    variabile classi = []
+    per i da 0 a n_classi - 1
+        variabile inizio_classe = min_val + i * ampiezza
+        variabile fine_classe = inizio_classe + ampiezza
+        variabile conteggio = 0
+        per v in dati
+            se v >= inizio_classe e (v < fine_classe o i == n_classi - 1) allora
+                conteggio = conteggio + 1
+            fine
+        fine
+        classi.aggiungi({"inizio": inizio_classe, "fine": fine_classe, "n": conteggio})
+    fine
+    
+    variabile max_conteggio = massimo(mappa(funzione(c) ritorna c["n"] fine, classi))
+    variabile larghezza_barra = 40
+    
+    stampa("")
+    stampa("=== " + titolo + " ===")
+    per classe in classi
+        variabile etichetta = str(arrotonda(classe["inizio"], 1)) + " - " + str(arrotonda(classe["fine"], 1))
+        variabile lungh_barra = intero(classe["n"] / max_conteggio * larghezza_barra) se max_conteggio > 0 altrimenti 0
+        variabile barra = "█" * lungh_barra
+        stampa(str(etichetta).allinea_dx(12) + " │" + barra + " " + str(classe["n"]))
+    fine
+fine
+
+# Funzione per generare dati di esempio (voti studenti)
+funzione genera_dati_esempio()
+    matematica.seme_casuale(42)
+    variabile studenti = []
+    variabile nomi = ["Alice", "Bruno", "Carla", "Davide", "Elena", "Fabio",
+                      "Giulia", "Hanna", "Ivan", "Laura", "Marco", "Nadia",
+                      "Oscar", "Paola", "Quinto", "Rosa", "Sergio", "Tina",
+                      "Ugo", "Vera", "Walter", "Xenia", "Yuri", "Zara"]
+    variabile materie = ["Matematica", "Italiano", "Fisica", "Storia", "Inglese"]
+    
+    per nome in nomi
+        variabile record = {"nome": nome}
+        per materia in materie
+            variabile voto = arrotonda(matematica.decimale_casuale(4.0, 10.0), 1)
+            record[materia] = voto
+        fine
+        studenti.aggiungi(record)
+    fine
+    ritorna studenti
+fine
+
+# ── Programma principale ──────────────────────────────────
+
+stampa("╔══════════════════════════════════════════════╗")
+stampa("║   ANALISI STATISTICA VOTI — Dante+           ║")
+stampa("╚══════════════════════════════════════════════╝")
+stampa("")
+
+# Genera o carica i dati
+variabile percorso_csv = "voti_studenti.csv"
+variabile studenti = genera_dati_esempio()
+
+# Salva i dati in CSV
+file.scrivi_csv(percorso_csv, studenti)
+stampa("Dati salvati in: " + percorso_csv)
+
+# Ricarica dal CSV per dimostrare la lettura
+variabile dati_csv = file.leggi_csv(percorso_csv)
+stampa("Dati caricati: " + str(lunghezza(dati_csv)) + " studenti")
+stampa("")
+
+variabile materie = ["Matematica", "Italiano", "Fisica", "Storia", "Inglese"]
+
+# Analisi per materia
+per materia in materie
+    variabile voti = mappa(funzione(s) ritorna decimale(s[materia]) fine, dati_csv)
+    variabile analisi = nuovo AnalisStatistica(voti)
+    variabile stats = analisi.riepilogo()
+    
+    stampa("┌─────────────────────────────────────────┐")
+    stampa("│ " + materia)
+    stampa("├─────────────────────────────────────────┤")
+    stampa("│ N. studenti:         " + str(stats["n"]))
+    stampa("│ Media:               " + str(stats["media"]))
+    stampa("│ Mediana:             " + str(stats["mediana"]))
+    stampa("│ Dev. Standard:       " + str(stats["deviazione_standard"]))
+    stampa("│ Min / Max:           " + str(stats["minimo"]) + " / " + str(stats["massimo"]))
+    stampa("│ Q1 / Q3:             " + str(stats["q1"]) + " / " + str(stats["q3"]))
+    stampa("└─────────────────────────────────────────┘")
+    
+    istogramma_ascii(voti, 6, "Distribuzione voti " + materia)
+    stampa("")
+fine
+
+# Classifica generale
+stampa("=== Classifica Generale ===")
+variabile medie_studenti = []
+per s in dati_csv
+    variabile voti_s = mappa(funzione(m) ritorna decimale(s[m]) fine, materie)
+    variabile media_s = somma(voti_s) / lunghezza(voti_s)
+    medie_studenti.aggiungi({"nome": s["nome"], "media": arrotonda(media_s, 2)})
+fine
+
+variabile classifica = ordina(medie_studenti, funzione(s) ritorna -s["media"] fine)
+
+per i da 0 a minimo(9, lunghezza(classifica) - 1)
+    variabile pos = i + 1
+    variabile s = classifica[i]
+    variabile medaglia = ""
+    se pos == 1 allora
+        medaglia = " 🥇"
+    altrimenti se pos == 2 allora
+        medaglia = " 🥈"
+    altrimenti se pos == 3 allora
+        medaglia = " 🥉"
+    fine
+    stampa(str(pos) + ". " + s["nome"] + " — Media: " + str(s["media"]) + medaglia)
+fine
+
+stampa("")
+stampa("Analisi completata. Dati salvati in: " + percorso_csv)

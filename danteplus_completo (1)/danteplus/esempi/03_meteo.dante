@@ -1,0 +1,145 @@
+# ============================================================
+# Esempio 3: Analisi Meteo con API Internet
+# Dimostra: richieste HTTP, JSON, gestione errori, formattazione
+# ============================================================
+
+importa rete
+importa matematica
+importa testo
+
+# Funzione per ottenere le coordinate di una città
+funzione ottieni_coordinate(citta)
+    variabile url = "https://geocoding-api.open-meteo.com/v1/search?name=" + rete.codifica_url(citta) + "&count=1&language=it"
+    
+    prova
+        variabile risposta = rete.ottieni(url)
+        se non risposta.ok allora
+            lancia "Errore nella richiesta: codice " + str(risposta.codice)
+        fine
+        
+        variabile dati = risposta.json()
+        
+        se "results" non_in dati o lunghezza(dati["results"]) == 0 allora
+            lancia "Città '" + citta + "' non trovata."
+        fine
+        
+        variabile luogo = dati["results"][0]
+        ritorna {
+            "nome":      luogo["name"],
+            "paese":     luogo.ottieni("country", "Sconosciuto"),
+            "latitudine":  luogo["latitude"],
+            "longitudine": luogo["longitude"],
+            "altitudine":  luogo.ottieni("elevation", 0)
+        }
+    cattura errore
+        lancia "Impossibile ottenere le coordinate: " + str(errore)
+    fine
+fine
+
+# Funzione per ottenere il meteo attuale
+funzione ottieni_meteo(latitudine, longitudine)
+    variabile url = "https://api.open-meteo.com/v1/forecast?latitude=" + str(latitudine) + "&longitude=" + str(longitudine) + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&wind_speed_unit=kmh&timezone=auto"
+    
+    prova
+        variabile risposta = rete.ottieni(url)
+        se non risposta.ok allora
+            lancia "Errore API meteo: " + str(risposta.codice)
+        fine
+        ritorna risposta.json()
+    cattura errore
+        lancia "Impossibile ottenere il meteo: " + str(errore)
+    fine
+fine
+
+# Funzione per interpretare il codice meteo WMO
+funzione descrizione_meteo(codice)
+    se codice == 0 allora
+        ritorna "Cielo sereno"
+    altrimenti se codice in [1, 2, 3] allora
+        ritorna "Parzialmente nuvoloso"
+    altrimenti se codice in [45, 48] allora
+        ritorna "Nebbia"
+    altrimenti se codice in [51, 53, 55] allora
+        ritorna "Pioggerella"
+    altrimenti se codice in [61, 63, 65] allora
+        ritorna "Pioggia"
+    altrimenti se codice in [71, 73, 75] allora
+        ritorna "Neve"
+    altrimenti se codice in [80, 81, 82] allora
+        ritorna "Rovesci"
+    altrimenti se codice in [95, 96, 99] allora
+        ritorna "Temporale"
+    altrimenti
+        ritorna "Condizioni variabili"
+    fine
+fine
+
+# Funzione per mostrare il meteo
+funzione mostra_meteo(info_citta, dati_meteo)
+    variabile corrente = dati_meteo["current"]
+    variabile temp = corrente["temperature_2m"]
+    variabile temp_percepita = corrente["apparent_temperature"]
+    variabile umidita = corrente["relative_humidity_2m"]
+    variabile vento = corrente["wind_speed_10m"]
+    variabile codice = corrente["weather_code"]
+    
+    stampa("╔══════════════════════════════════════════╗")
+    stampa("║  METEO ATTUALE — " + info_citta["nome"] + ", " + info_citta["paese"])
+    stampa("╠══════════════════════════════════════════╣")
+    stampa("║  Condizioni:    " + descrizione_meteo(codice))
+    stampa("║  Temperatura:   " + str(temp) + "°C (percepita: " + str(temp_percepita) + "°C)")
+    stampa("║  Umidità:       " + str(umidita) + "%")
+    stampa("║  Vento:         " + str(vento) + " km/h")
+    stampa("║  Altitudine:    " + str(info_citta["altitudine"]) + " m s.l.m.")
+    stampa("╚══════════════════════════════════════════╝")
+    
+    # Consigli in base al meteo
+    stampa("")
+    stampa("Consigli:")
+    se temp < 5 allora
+        stampa("  Fa molto freddo! Indossa un cappotto pesante.")
+    altrimenti se temp < 15 allora
+        stampa("  Temperatura fresca. Porta una giacca.")
+    altrimenti se temp > 30 allora
+        stampa("  Fa caldo! Bevi molta acqua e usa la protezione solare.")
+    altrimenti
+        stampa("  Temperatura piacevole. Buona giornata!")
+    fine
+    
+    se umidita > 80 allora
+        stampa("  Alta umidità. Potrebbe sembrare più caldo/freddo del previsto.")
+    fine
+    
+    se vento > 50 allora
+        stampa("  Vento forte! Attenzione all'aperto.")
+    fine
+fine
+
+# ── Programma principale ──────────────────────────────────
+
+stampa("=== Servizio Meteo Dante+ ===")
+stampa("Utilizzo l'API Open-Meteo (gratuita, nessuna chiave richiesta)")
+stampa("")
+
+variabile citta = leggi("Inserisci il nome di una città: ")
+
+se citta == "" allora
+    citta = "Roma"
+    stampa("Nessuna città inserita. Uso Roma come default.")
+fine
+
+stampa("")
+stampa("Ricerca di '" + citta + "' in corso...")
+
+prova
+    variabile coordinate = ottieni_coordinate(citta)
+    stampa("Città trovata: " + coordinate["nome"] + " (" + coordinate["paese"] + ")")
+    stampa("Coordinate: " + str(arrotonda(coordinate["latitudine"], 4)) + "°N, " + str(arrotonda(coordinate["longitudine"], 4)) + "°E")
+    stampa("")
+    
+    variabile meteo = ottieni_meteo(coordinate["latitudine"], coordinate["longitudine"])
+    mostra_meteo(coordinate, meteo)
+cattura errore
+    stampa("Errore: " + str(errore))
+    stampa("Verifica la connessione internet e riprova.")
+fine

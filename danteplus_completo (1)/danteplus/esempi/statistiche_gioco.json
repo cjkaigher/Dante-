@@ -1,0 +1,12 @@
+{
+  "partite_giocate": 1,
+  "partite_vinte": 1,
+  "miglior_punteggio": 6,
+  "storico": [
+    {
+      "esito": "vinto",
+      "tentativi": 6,
+      "numero": 35
+    }
+  ]
+}

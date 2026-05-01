@@ -1,0 +1,101 @@
+{
+  "name": "Dante+ Chiaro",
+  "type": "light",
+  "colors": {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#24292f",
+    "editor.lineHighlightBackground": "#f6f8fa",
+    "editor.selectionBackground": "#b3d7ff",
+    "editorLineNumber.foreground": "#8c959f",
+    "editorLineNumber.activeForeground": "#24292f",
+    "editorCursor.foreground": "#0969da",
+    "activityBar.background": "#f6f8fa",
+    "sideBar.background": "#f6f8fa",
+    "statusBar.background": "#0969da",
+    "statusBar.foreground": "#ffffff"
+  },
+  "tokenColors": [
+    {
+      "name": "Commenti",
+      "scope": "comment",
+      "settings": {
+        "foreground": "#6e7781",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Stringhe",
+      "scope": "string",
+      "settings": {
+        "foreground": "#0a3069"
+      }
+    },
+    {
+      "name": "Numeri",
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#0550ae"
+      }
+    },
+    {
+      "name": "Booleani e nulla",
+      "scope": "constant.language",
+      "settings": {
+        "foreground": "#cf222e",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Parole chiave di controllo",
+      "scope": "keyword.control",
+      "settings": {
+        "foreground": "#cf222e",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Parole chiave di dichiarazione",
+      "scope": "keyword.declaration",
+      "settings": {
+        "foreground": "#8250df",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Operatori logici",
+      "scope": "keyword.operator.word",
+      "settings": {
+        "foreground": "#cf222e"
+      }
+    },
+    {
+      "name": "Funzioni built-in",
+      "scope": "support.function.builtin",
+      "settings": {
+        "foreground": "#8250df"
+      }
+    },
+    {
+      "name": "Moduli standard",
+      "scope": "support.class",
+      "settings": {
+        "foreground": "#953800",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Chiamate funzione",
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#8250df"
+      }
+    },
+    {
+      "name": "Operatori",
+      "scope": ["keyword.operator.comparison", "keyword.operator.arithmetic", "keyword.operator.assignment"],
+      "settings": {
+        "foreground": "#cf222e"
+      }
+    }
+  ]
+}

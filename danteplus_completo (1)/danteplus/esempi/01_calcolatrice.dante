@@ -1,0 +1,99 @@
+# ============================================================
+# Esempio 1: Calcolatrice Interattiva
+# Dimostra: variabili, cicli, condizioni, funzioni, errori
+# ============================================================
+
+importa matematica
+
+# Funzione per mostrare il menu
+funzione mostra_menu()
+    stampa("╔══════════════════════════════╗")
+    stampa("║   CALCOLATRICE DANTE+        ║")
+    stampa("╠══════════════════════════════╣")
+    stampa("║  1. Addizione                ║")
+    stampa("║  2. Sottrazione              ║")
+    stampa("║  3. Moltiplicazione          ║")
+    stampa("║  4. Divisione                ║")
+    stampa("║  5. Potenza                  ║")
+    stampa("║  6. Radice quadrata          ║")
+    stampa("║  7. Esci                     ║")
+    stampa("╚══════════════════════════════╝")
+fine
+
+# Funzione per leggere un numero
+funzione leggi_numero(messaggio)
+    prova
+        variabile testo = leggi(messaggio)
+        ritorna decimale(testo)
+    cattura errore
+        stampa("Errore: inserisci un numero valido.")
+        ritorna nulla
+    fine
+fine
+
+# Funzione principale della calcolatrice
+funzione calcola(operazione, a, b)
+    se operazione == 1 allora
+        ritorna a + b
+    altrimenti se operazione == 2 allora
+        ritorna a - b
+    altrimenti se operazione == 3 allora
+        ritorna a * b
+    altrimenti se operazione == 4 allora
+        se b == 0 allora
+            lancia "Impossibile dividere per zero!"
+        fine
+        ritorna a / b
+    altrimenti se operazione == 5 allora
+        ritorna matematica.potenza(a, b)
+    fine
+fine
+
+# Ciclo principale
+stampa("Benvenuto nella Calcolatrice Dante+!")
+stampa("")
+
+variabile continua_calcolo = vero
+
+mentre continua_calcolo
+    mostra_menu()
+    variabile scelta_testo = leggi("Scegli un'operazione (1-7): ")
+    
+    prova
+        variabile scelta = intero(scelta_testo)
+    cattura errore
+        stampa("Scelta non valida. Riprova.")
+        continua
+    fine
+    
+    se scelta == 7 allora
+        stampa("Arrivederci!")
+        continua_calcolo = falso
+    altrimenti se scelta >= 1 e scelta <= 5 allora
+        variabile a = leggi_numero("Inserisci il primo numero: ")
+        variabile b = leggi_numero("Inserisci il secondo numero: ")
+        
+        se a != nulla e b != nulla allora
+            prova
+                variabile risultato = calcola(scelta, a, b)
+                stampa("Risultato: " + testo(risultato))
+            cattura errore
+                stampa("Errore: " + testo(errore))
+            fine
+        fine
+    altrimenti se scelta == 6 allora
+        variabile n = leggi_numero("Inserisci il numero: ")
+        se n != nulla allora
+            se n < 0 allora
+                stampa("Errore: la radice quadrata di un numero negativo non è definita.")
+            altrimenti
+                variabile risultato = matematica.radice(n)
+                stampa("Radice quadrata di " + testo(n) + " = " + testo(arrotonda(risultato, 4)))
+            fine
+        fine
+    altrimenti
+        stampa("Scelta non valida. Scegli un numero tra 1 e 7.")
+    fine
+    
+    stampa("")
+fine

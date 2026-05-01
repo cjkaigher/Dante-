@@ -1,0 +1,165 @@
+{
+  "name": "danteplus",
+  "displayName": "Dante+",
+  "description": "Il linguaggio di programmazione italiano — syntax highlighting, pulsante Run, snippets e diagnostica errori per file .dante",
+  "version": "1.0.0",
+  "publisher": "danteplus-project",
+  "icon": "icons/danteplus-icon.png",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Themes"
+  ],
+  "keywords": [
+    "dante",
+    "dante+",
+    "italiano",
+    "italian",
+    "programming",
+    "linguaggio"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danteplus-lang/danteplus-vscode"
+  },
+  "activationEvents": [
+    "onLanguage:danteplus"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "danteplus",
+        "aliases": [
+          "Dante+",
+          "danteplus"
+        ],
+        "extensions": [
+          ".dante"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/danteplus-file-light.png",
+          "dark": "./icons/danteplus-file-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "danteplus",
+        "scopeName": "source.danteplus",
+        "path": "./syntaxes/danteplus.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "danteplus",
+        "path": "./snippets/danteplus.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Dante+ Scuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/danteplus-dark-theme.json"
+      },
+      {
+        "label": "Dante+ Chiaro",
+        "uiTheme": "vs",
+        "path": "./themes/danteplus-light-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "danteplus.esegui",
+        "title": "▶ Esegui file Dante+",
+        "category": "Dante+"
+      },
+      {
+        "command": "danteplus.eseguiSelezione",
+        "title": "▶ Esegui selezione Dante+",
+        "category": "Dante+"
+      },
+      {
+        "command": "danteplus.nuovoFile",
+        "title": "Nuovo file .dante",
+        "category": "Dante+"
+      },
+      {
+        "command": "danteplus.apriDocumentazione",
+        "title": "Apri documentazione Dante+",
+        "category": "Dante+"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "danteplus.esegui",
+          "when": "resourceExtname == .dante",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "danteplus.esegui",
+          "when": "resourceExtname == .dante",
+          "group": "1_run@1"
+        },
+        {
+          "command": "danteplus.eseguiSelezione",
+          "when": "resourceExtname == .dante && editorHasSelection",
+          "group": "1_run@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "danteplus.esegui",
+          "when": "resourceExtname == .dante",
+          "group": "1_run@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "danteplus.esegui",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "resourceExtname == .dante"
+      },
+      {
+        "command": "danteplus.esegui",
+        "key": "f5",
+        "when": "resourceExtname == .dante && !inDebugMode"
+      }
+    ],
+    "configuration": {
+      "title": "Dante+",
+      "properties": {
+        "danteplus.percorsoInterprete": {
+          "type": "string",
+          "default": "dante",
+          "description": "Percorso del comando 'dante'. Usa 'dante' se installato globalmente, oppure il percorso completo (es. /usr/local/bin/dante)."
+        },
+        "danteplus.terminaleIntegrato": {
+          "type": "boolean",
+          "default": true,
+          "description": "Esegui i programmi nel terminale integrato di VS Code."
+        },
+        "danteplus.pulisciTerminale": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pulisci il terminale prima di ogni esecuzione."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.22.0"
+  }
+}

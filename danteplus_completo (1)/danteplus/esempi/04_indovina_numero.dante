@@ -1,0 +1,186 @@
+# ============================================================
+# Esempio 4: Gioco "Indovina il Numero" con Statistiche
+# Dimostra: classi, ereditarietà, liste, dizionari, file
+# ============================================================
+
+importa matematica
+importa file
+importa testo
+
+# Classe base per i giochi
+classe GiocoBase
+    funzione inizio(sestesso, nome)
+        sestesso.nome = nome
+        sestesso.partite_giocate = 0
+        sestesso.partite_vinte = 0
+        stampa("Gioco inizializzato: " + nome)
+    fine
+
+    funzione statistiche(sestesso)
+        stampa("=== Statistiche " + sestesso.nome + " ===")
+        stampa("Partite giocate: " + str(sestesso.partite_giocate))
+        stampa("Partite vinte:   " + str(sestesso.partite_vinte))
+        se sestesso.partite_giocate > 0 allora
+            variabile percentuale = arrotonda(sestesso.partite_vinte / sestesso.partite_giocate * 100, 1)
+            stampa("Percentuale vittorie: " + str(percentuale) + "%")
+        fine
+    fine
+fine
+
+# Classe per il gioco "Indovina il Numero"
+classe IndovinaNumero eredita GiocoBase
+    funzione inizio(sestesso, minimo, massimo, tentativi_max)
+        sestesso.nome = "Indovina il Numero"
+        sestesso.partite_giocate = 0
+        sestesso.partite_vinte = 0
+        sestesso.minimo = minimo
+        sestesso.massimo = massimo
+        sestesso.tentativi_max = tentativi_max
+        sestesso.storico = []
+        sestesso.miglior_punteggio = tentativi_max + 1
+    fine
+
+    funzione nuova_partita(sestesso)
+        sestesso.numero_segreto = matematica.intero_casuale(sestesso.minimo, sestesso.massimo)
+        sestesso.tentativi_usati = 0
+        sestesso.partite_giocate = sestesso.partite_giocate + 1
+    fine
+
+    funzione tenta(sestesso, numero)
+        sestesso.tentativi_usati = sestesso.tentativi_usati + 1
+        
+        se numero == sestesso.numero_segreto allora
+            ritorna "esatto"
+        altrimenti se numero < sestesso.numero_segreto allora
+            ritorna "troppo_basso"
+        altrimenti
+            ritorna "troppo_alto"
+        fine
+    fine
+
+    funzione tentativi_rimasti(sestesso)
+        ritorna sestesso.tentativi_max - sestesso.tentativi_usati
+    fine
+
+    funzione registra_vittoria(sestesso)
+        sestesso.partite_vinte = sestesso.partite_vinte + 1
+        se sestesso.tentativi_usati < sestesso.miglior_punteggio allora
+            sestesso.miglior_punteggio = sestesso.tentativi_usati
+        fine
+        sestesso.storico.aggiungi({
+            "esito":       "vinto",
+            "tentativi":   sestesso.tentativi_usati,
+            "numero":      sestesso.numero_segreto
+        })
+    fine
+
+    funzione registra_sconfitta(sestesso)
+        sestesso.storico.aggiungi({
+            "esito":     "perso",
+            "tentativi": sestesso.tentativi_usati,
+            "numero":    sestesso.numero_segreto
+        })
+    fine
+
+    funzione statistiche_avanzate(sestesso)
+        sestesso.statistiche()
+        se sestesso.miglior_punteggio <= sestesso.tentativi_max allora
+            stampa("Miglior punteggio: " + str(sestesso.miglior_punteggio) + " tentativi")
+        fine
+        
+        se lunghezza(sestesso.storico) > 0 allora
+            variabile totale_tentativi = somma(mappa(funzione(p) ritorna p["tentativi"] fine, sestesso.storico))
+            variabile media_tentativi = arrotonda(totale_tentativi / lunghezza(sestesso.storico), 1)
+            stampa("Media tentativi per partita: " + str(media_tentativi))
+        fine
+    fine
+
+    funzione salva_statistiche(sestesso, percorso)
+        variabile dati = {
+            "partite_giocate": sestesso.partite_giocate,
+            "partite_vinte":   sestesso.partite_vinte,
+            "miglior_punteggio": sestesso.miglior_punteggio,
+            "storico":         sestesso.storico
+        }
+        file.scrivi_json(percorso, dati)
+        stampa("Statistiche salvate in: " + percorso)
+    fine
+fine
+
+# Funzione per giocare una partita
+funzione gioca_partita(gioco)
+    gioco.nuova_partita()
+    
+    stampa("")
+    stampa("┌─────────────────────────────────────┐")
+    stampa("│  Indovina il numero tra " + str(gioco.minimo) + " e " + str(gioco.massimo) + "!")
+    stampa("│  Hai " + str(gioco.tentativi_max) + " tentativi a disposizione.")
+    stampa("└─────────────────────────────────────┘")
+    
+    variabile vinto = falso
+    
+    mentre gioco.tentativi_rimasti() > 0 e non vinto
+        variabile rimasti = gioco.tentativi_rimasti()
+        variabile input_utente = leggi("Tentativo (" + str(rimasti) + " rimasti): ")
+        
+        prova
+            variabile numero = intero(input_utente)
+        cattura errore
+            stampa("Inserisci un numero intero valido!")
+            continua
+        fine
+        
+        se numero < gioco.minimo o numero > gioco.massimo allora
+            stampa("Il numero deve essere tra " + str(gioco.minimo) + " e " + str(gioco.massimo) + "!")
+            continua
+        fine
+        
+        variabile risultato = gioco.tenta(numero)
+        
+        se risultato == "esatto" allora
+            stampa("")
+            stampa("🎉 BRAVO! Hai indovinato in " + str(gioco.tentativi_usati) + " tentativi!")
+            gioco.registra_vittoria()
+            vinto = vero
+        altrimenti se risultato == "troppo_basso" allora
+            stampa("↑ Troppo basso! Prova con un numero più grande.")
+        altrimenti
+            stampa("↓ Troppo alto! Prova con un numero più piccolo.")
+        fine
+    fine
+    
+    se non vinto allora
+        stampa("")
+        stampa("😞 Hai esaurito i tentativi. Il numero era: " + str(gioco.numero_segreto))
+        gioco.registra_sconfitta()
+    fine
+    
+    ritorna vinto
+fine
+
+# ── Programma principale ──────────────────────────────────
+
+stampa("╔══════════════════════════════════════╗")
+stampa("║   INDOVINA IL NUMERO — Dante+        ║")
+stampa("╚══════════════════════════════════════╝")
+
+variabile gioco = nuovo IndovinaNumero(1, 100, 7)
+
+variabile continua_gioco = vero
+
+mentre continua_gioco
+    gioca_partita(gioco)
+    
+    stampa("")
+    variabile risposta = leggi("Vuoi giocare ancora? (s/n): ")
+    
+    se risposta.minuscolo() != "s" allora
+        continua_gioco = falso
+    fine
+fine
+
+stampa("")
+gioco.statistiche_avanzate()
+gioco.salva_statistiche("statistiche_gioco.json")
+stampa("")
+stampa("Grazie per aver giocato con Dante+!")

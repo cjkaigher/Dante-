@@ -1,0 +1,2 @@
+[console_scripts]
+dante = dante:main

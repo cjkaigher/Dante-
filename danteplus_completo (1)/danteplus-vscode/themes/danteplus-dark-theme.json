@@ -1,0 +1,140 @@
+{
+  "name": "Dante+ Scuro",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0d1117",
+    "editor.foreground": "#e6edf3",
+    "editor.lineHighlightBackground": "#161b22",
+    "editor.selectionBackground": "#264f78",
+    "editor.inactiveSelectionBackground": "#1c3a5e",
+    "editorLineNumber.foreground": "#484f58",
+    "editorLineNumber.activeForeground": "#e6edf3",
+    "editorCursor.foreground": "#58a6ff",
+    "editorIndentGuide.background": "#21262d",
+    "editorIndentGuide.activeBackground": "#30363d",
+    "activityBar.background": "#0d1117",
+    "activityBar.foreground": "#e6edf3",
+    "sideBar.background": "#161b22",
+    "sideBar.foreground": "#c9d1d9",
+    "statusBar.background": "#1f6feb",
+    "statusBar.foreground": "#ffffff",
+    "terminal.background": "#0d1117",
+    "terminal.foreground": "#e6edf3",
+    "terminal.ansiGreen": "#3fb950",
+    "terminal.ansiYellow": "#d29922",
+    "terminal.ansiBlue": "#58a6ff",
+    "terminal.ansiRed": "#f85149"
+  },
+  "tokenColors": [
+    {
+      "name": "Commenti",
+      "scope": "comment",
+      "settings": {
+        "foreground": "#8b949e",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Stringhe",
+      "scope": "string",
+      "settings": {
+        "foreground": "#a5d6ff"
+      }
+    },
+    {
+      "name": "Escape nelle stringhe",
+      "scope": "constant.character.escape",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Numeri",
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Booleani e nulla",
+      "scope": "constant.language",
+      "settings": {
+        "foreground": "#ff7b72",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Parole chiave di controllo",
+      "scope": "keyword.control",
+      "settings": {
+        "foreground": "#ff7b72",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Parole chiave di dichiarazione",
+      "scope": "keyword.declaration",
+      "settings": {
+        "foreground": "#d2a8ff",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Operatori logici",
+      "scope": "keyword.operator.word",
+      "settings": {
+        "foreground": "#ff7b72"
+      }
+    },
+    {
+      "name": "Funzioni built-in",
+      "scope": "support.function.builtin",
+      "settings": {
+        "foreground": "#d2a8ff"
+      }
+    },
+    {
+      "name": "Moduli standard",
+      "scope": "support.class",
+      "settings": {
+        "foreground": "#ffa657",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Chiamate funzione",
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#d2a8ff"
+      }
+    },
+    {
+      "name": "Variabili",
+      "scope": "variable.other",
+      "settings": {
+        "foreground": "#e6edf3"
+      }
+    },
+    {
+      "name": "Operatori di confronto",
+      "scope": "keyword.operator.comparison",
+      "settings": {
+        "foreground": "#ff7b72"
+      }
+    },
+    {
+      "name": "Operatori aritmetici",
+      "scope": "keyword.operator.arithmetic",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Operatore di assegnazione",
+      "scope": "keyword.operator.assignment",
+      "settings": {
+        "foreground": "#ff7b72"
+      }
+    }
+  ]
+}

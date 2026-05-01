@@ -1,0 +1,262 @@
+{
+  "Variabile": {
+    "prefix": "var",
+    "body": ["variabile ${1:nome} = ${2:valore}"],
+    "description": "Dichiara una variabile"
+  },
+  "Stampa": {
+    "prefix": "stampa",
+    "body": ["stampa(${1:\"messaggio\"})"],
+    "description": "Stampa a schermo"
+  },
+  "Leggi input": {
+    "prefix": "leggi",
+    "body": ["variabile ${1:valore} = leggi(\"${2:Inserisci: }\")"],
+    "description": "Legge input dall'utente"
+  },
+  "Se...allora": {
+    "prefix": "se",
+    "body": [
+      "se ${1:condizione} allora",
+      "    ${2:# codice}",
+      "fine"
+    ],
+    "description": "Blocco condizionale semplice"
+  },
+  "Se...allora...altrimenti": {
+    "prefix": "sea",
+    "body": [
+      "se ${1:condizione} allora",
+      "    ${2:# codice vero}",
+      "altrimenti",
+      "    ${3:# codice falso}",
+      "fine"
+    ],
+    "description": "Blocco condizionale con alternativa"
+  },
+  "Se...altrimenti se": {
+    "prefix": "sease",
+    "body": [
+      "se ${1:condizione1} allora",
+      "    ${2:# codice 1}",
+      "altrimenti se ${3:condizione2} allora",
+      "    ${4:# codice 2}",
+      "altrimenti",
+      "    ${5:# codice default}",
+      "fine"
+    ],
+    "description": "Blocco condizionale multiplo"
+  },
+  "Ciclo per da a": {
+    "prefix": "per",
+    "body": [
+      "per ${1:i} da ${2:1} a ${3:10}",
+      "    ${4:stampa(i)}",
+      "fine"
+    ],
+    "description": "Ciclo for numerico"
+  },
+  "Ciclo per in": {
+    "prefix": "perin",
+    "body": [
+      "per ${1:elemento} in ${2:lista}",
+      "    ${3:stampa(elemento)}",
+      "fine"
+    ],
+    "description": "Ciclo for su lista"
+  },
+  "Ciclo mentre": {
+    "prefix": "mentre",
+    "body": [
+      "mentre ${1:condizione}",
+      "    ${2:# codice}",
+      "fine"
+    ],
+    "description": "Ciclo while"
+  },
+  "Funzione": {
+    "prefix": "fun",
+    "body": [
+      "funzione ${1:nome}(${2:parametri})",
+      "    ${3:# codice}",
+      "    ritorna ${4:risultato}",
+      "fine"
+    ],
+    "description": "Definizione di una funzione"
+  },
+  "Funzione senza parametri": {
+    "prefix": "fun0",
+    "body": [
+      "funzione ${1:nome}()",
+      "    ${2:# codice}",
+      "fine"
+    ],
+    "description": "Funzione senza parametri"
+  },
+  "Classe": {
+    "prefix": "classe",
+    "body": [
+      "classe ${1:NomeClasse}",
+      "    funzione inizializza(sestesso${2:, parametri})",
+      "        ${3:sestesso.attributo = valore}",
+      "    fine",
+      "",
+      "    funzione ${4:metodo}(sestesso)",
+      "        ${5:# codice}",
+      "    fine",
+      "fine"
+    ],
+    "description": "Definizione di una classe"
+  },
+  "Nuovo oggetto": {
+    "prefix": "nuovo",
+    "body": ["variabile ${1:oggetto} = nuovo ${2:NomeClasse}(${3:parametri})"],
+    "description": "Crea un nuovo oggetto"
+  },
+  "Prova...cattura": {
+    "prefix": "prova",
+    "body": [
+      "prova",
+      "    ${1:# codice rischioso}",
+      "cattura errore come e",
+      "    stampa(\"Errore:\", str(e))",
+      "fine"
+    ],
+    "description": "Gestione errori"
+  },
+  "Prova...cattura...infine": {
+    "prefix": "provai",
+    "body": [
+      "prova",
+      "    ${1:# codice rischioso}",
+      "cattura errore come e",
+      "    stampa(\"Errore:\", str(e))",
+      "infine",
+      "    ${2:# sempre eseguito}",
+      "fine"
+    ],
+    "description": "Gestione errori con infine"
+  },
+  "Importa matematica": {
+    "prefix": "imat",
+    "body": ["importa matematica"],
+    "description": "Importa il modulo matematica"
+  },
+  "Importa rete": {
+    "prefix": "iret",
+    "body": ["importa rete"],
+    "description": "Importa il modulo rete"
+  },
+  "Importa database": {
+    "prefix": "idb",
+    "body": [
+      "importa database",
+      "",
+      "variabile db = database.connetti(\"${1:mio_database.db}\")"
+    ],
+    "description": "Importa il modulo database"
+  },
+  "Importa file": {
+    "prefix": "ifil",
+    "body": ["importa file"],
+    "description": "Importa il modulo file"
+  },
+  "Importa grafica": {
+    "prefix": "igra",
+    "body": [
+      "importa grafica",
+      "",
+      "variabile finestra = grafica.crea_finestra(\"${1:La mia App}\", ${2:400}, ${3:300})"
+    ],
+    "description": "Importa il modulo grafica"
+  },
+  "Importa tempo": {
+    "prefix": "item",
+    "body": ["importa tempo"],
+    "description": "Importa il modulo tempo"
+  },
+  "Richiesta HTTP GET": {
+    "prefix": "httpget",
+    "body": [
+      "importa rete",
+      "",
+      "variabile risposta = rete.ottieni(\"${1:https://api.example.com}\")",
+      "se risposta.ok allora",
+      "    variabile dati = risposta.json()",
+      "    stampa(dati)",
+      "altrimenti",
+      "    stampa(\"Errore:\", risposta.codice)",
+      "fine"
+    ],
+    "description": "Richiesta HTTP GET"
+  },
+  "Connessione database": {
+    "prefix": "dbconn",
+    "body": [
+      "importa database",
+      "",
+      "variabile db = database.connetti(\"${1:mio_db.db}\")",
+      "",
+      "db.esegui(\"\"\"",
+      "    CREATE TABLE IF NOT EXISTS ${2:tabella} (",
+      "        id INTEGER PRIMARY KEY AUTOINCREMENT,",
+      "        ${3:nome TEXT}",
+      "    )",
+      "\"\"\")",
+      "",
+      "# Inserisci dati",
+      "db.inserisci(\"${2:tabella}\", {\"${3:nome}\": \"${4:valore}\"})",
+      "",
+      "# Leggi dati",
+      "variabile risultati = db.seleziona(\"${2:tabella}\")",
+      "per riga in risultati",
+      "    stampa(riga)",
+      "fine",
+      "",
+      "db.chiudi()"
+    ],
+    "description": "Template completo per database SQLite"
+  },
+  "Programma principale": {
+    "prefix": "main",
+    "body": [
+      "# ${1:Nome del programma}",
+      "# Scritto in Dante+ — Il linguaggio italiano",
+      "",
+      "funzione principale()",
+      "    ${2:stampa(\"Ciao mondo!\")}",
+      "fine",
+      "",
+      "principale()"
+    ],
+    "description": "Template programma principale"
+  },
+  "Lista": {
+    "prefix": "lista",
+    "body": ["variabile ${1:lista} = [${2:elemento1}, ${3:elemento2}]"],
+    "description": "Crea una lista"
+  },
+  "Dizionario": {
+    "prefix": "diz",
+    "body": ["variabile ${1:diz} = {\"${2:chiave}\": ${3:valore}}"],
+    "description": "Crea un dizionario"
+  },
+  "Stampa formattata": {
+    "prefix": "stampaf",
+    "body": ["stampa(\"${1:testo}\", ${2:variabile})"],
+    "description": "Stampa con più valori"
+  },
+  "Commento intestazione": {
+    "prefix": "header",
+    "body": [
+      "# ================================================",
+      "# ${1:Nome del programma}",
+      "# Autore: ${2:Nome Cognome}",
+      "# Data: ${3:01/01/2025}",
+      "# Descrizione: ${4:Descrizione del programma}",
+      "# ================================================",
+      ""
+    ],
+    "description": "Intestazione del file"
+  }
+}

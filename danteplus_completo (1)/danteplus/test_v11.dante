@@ -1,0 +1,126 @@
+# test_v11.dante — Test delle nuove funzionalità di Dante+ v1.1
+
+stampa("=== TEST DANTE+ v1.1 ===")
+stampa("")
+
+# ------------------------------------------------------------------ #
+# 1. F-STRING
+# ------------------------------------------------------------------ #
+stampa("--- Test 1: F-String ---")
+variabile nome = "Marco"
+variabile eta = 20
+variabile citta = "Roma"
+stampa(f"Ciao {nome}, hai {eta} anni e vivi a {citta}!")
+variabile x = 7
+variabile y = 3
+stampa(f"Il risultato di {x} + {y} = {x + y}")
+stampa(f"Il quadrato di {x} e' {x * x}")
+stampa("OK")
+stampa("")
+
+# ------------------------------------------------------------------ #
+# 2. COMPRENSIONI DI LISTA
+# ------------------------------------------------------------------ #
+stampa("--- Test 2: Comprensioni di Lista ---")
+variabile numeri = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+variabile pari = [n per n in numeri se n % 2 == 0]
+stampa("Numeri pari:", pari)
+
+variabile quadrati = [n * n per n in numeri]
+stampa("Quadrati:", quadrati)
+
+variabile grandi = [n per n in numeri se n > 5]
+stampa("Maggiori di 5:", grandi)
+
+variabile parole = ["ciao", "mondo", "dante", "italia"]
+variabile maiuscole = [p per p in parole]
+stampa("Parole:", maiuscole)
+
+stampa("OK")
+stampa("")
+
+# ------------------------------------------------------------------ #
+# 3. ASSERISCI
+# ------------------------------------------------------------------ #
+stampa("--- Test 3: Asserisci ---")
+asserisci 2 + 2 == 4, "La matematica e' rotta!"
+asserisci lunghezza([1, 2, 3]) == 3, "lunghezza() non funziona"
+asserisci "dante" in "dante plus", "stringa non trovata"
+stampa("Tutte le asserzioni superate!")
+stampa("OK")
+stampa("")
+
+# ------------------------------------------------------------------ #
+# 4. BUILT-IN AVANZATI
+# ------------------------------------------------------------------ #
+stampa("--- Test 4: Built-in Avanzati ---")
+variabile lista = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
+
+stampa("Tutti > 0?", tutti([n > 0 per n in lista]))
+stampa("Nessuno < 0?", nessuno([n < 0 per n in lista]))
+stampa("Almeno uno > 8?", almeno_uno([n > 8 per n in lista]))
+stampa("Unici:", unico(lista))
+
+variabile somma_tot = riduci(funzione(acc, n) ritorna acc + n fine, lista)
+stampa("Somma con riduci:", somma_tot)
+
+variabile prod = riduci(funzione(acc, n) ritorna acc * n fine, [1, 2, 3, 4, 5])
+stampa("Prodotto con riduci:", prod)
+
+stampa("Carattere 65:", carattere(65))
+stampa("Codice di 'A':", codice("A"))
+
+stampa("OK")
+stampa("")
+
+# ------------------------------------------------------------------ #
+# 5. MODULO SISTEMA
+# ------------------------------------------------------------------ #
+stampa("--- Test 5: Modulo Sistema ---")
+importa sistema
+
+stampa("Sistema operativo:", sistema.sistema_operativo())
+stampa("Utente:", sistema.utente())
+variabile cartella = sistema.cartella_corrente()
+stampa("Cartella corrente:", cartella)
+stampa("Separatore percorso:", sistema.separatore)
+
+# Test esiste()
+asserisci sistema.esiste(cartella), "La cartella corrente non esiste?!"
+stampa("Cartella corrente esiste: vero")
+
+# Test lista_file()
+variabile file_lista = sistema.lista_file(".")
+asserisci lunghezza(file_lista) > 0, "Nessun file nella cartella!"
+stampa("File nella cartella:", lunghezza(file_lista))
+
+stampa("OK")
+stampa("")
+
+# ------------------------------------------------------------------ #
+# 6. COMBINAZIONI AVANZATE
+# ------------------------------------------------------------------ #
+stampa("--- Test 6: Combinazioni Avanzate ---")
+
+# F-string con comprensione
+variabile voti = [8, 6, 9, 7, 10, 5, 8]
+variabile promossi = [v per v in voti se v >= 6]
+variabile media = riduci(funzione(a, b) ritorna a + b fine, promossi) / lunghezza(promossi)
+stampa(f"Voti promossi: {promossi}")
+stampa(f"Media dei promossi: {media}")
+
+# Comprensione con f-string
+variabile studenti = ["Alice", "Bob", "Carlo", "Diana"]
+variabile saluti = [f"Ciao {s}!" per s in studenti]
+per saluto in saluti
+    stampa(saluto)
+fine
+
+stampa("OK")
+stampa("")
+
+stampa("╔══════════════════════════════════════════╗")
+stampa("║  DANTE+ v1.1 — TUTTE LE NUOVE           ║")
+stampa("║  FUNZIONALITA' FUNZIONANO!               ║")
+stampa("╚══════════════════════════════════════════╝")

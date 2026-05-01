@@ -1,0 +1,43 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"]
+  ],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "{", "close": "}" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "'", "close": "'", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(se|allora|altrimenti|mentre|per|funzione|classe|prova|cattura|infine)\\b.*",
+    "decreaseIndentPattern": "^\\s*(fine|altrimenti|cattura|infine)\\b"
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "\\b(allora|altrimenti|mentre|funzione|classe|prova|cattura|infine)\\b.*$",
+      "action": {
+        "indent": "indent"
+      }
+    }
+  ],
+  "wordPattern": "[a-zA-Z_àèéìòùÀÈÉÌÒÙ][a-zA-Z0-9_àèéìòùÀÈÉÌÒÙ]*",
+  "folding": {
+    "markers": {
+      "start": "^\\s*(funzione|classe|se|mentre|per|prova)\\b",
+      "end": "^\\s*fine\\b"
+    }
+  }
+}

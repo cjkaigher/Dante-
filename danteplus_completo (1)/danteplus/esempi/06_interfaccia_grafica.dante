@@ -1,0 +1,184 @@
+# ============================================================
+# Esempio 6: Interfaccia Grafica — Agenda Personale
+# Dimostra: modulo grafica, eventi, layout, database
+# ============================================================
+
+importa grafica
+importa database
+importa tempo
+
+# Variabili globali
+variabile finestra = nulla
+variabile db = nulla
+variabile area_lista = nulla
+variabile campo_titolo = nulla
+variabile campo_data = nulla
+variabile campo_note = nulla
+
+# Inizializza il database
+funzione inizializza_db()
+    variabile conn = database.connetti("agenda.db")
+    conn.crea_tabella("eventi", {
+        "id":       "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "titolo":   "TEXT NOT NULL",
+        "data":     "TEXT NOT NULL",
+        "note":     "TEXT",
+        "creato_il":"TEXT"
+    })
+    ritorna conn
+fine
+
+# Carica e mostra gli eventi
+funzione aggiorna_lista()
+    variabile eventi = db.interroga("SELECT * FROM eventi ORDER BY data ASC")
+    area_lista.pulisci()
+    
+    se lunghezza(eventi) == 0 allora
+        area_lista.aggiungi("Nessun evento in agenda.\n")
+    altrimenti
+        per evento in eventi
+            variabile riga = "[" + testo(evento["id"]) + "] " + testo(evento["data"]) + " — " + testo(evento["titolo"])
+            se evento["note"] != nulla e evento["note"] != "" allora
+                riga = riga + "\n    Note: " + testo(evento["note"])
+            fine
+            area_lista.aggiungi(riga + "\n\n")
+        fine
+    fine
+fine
+
+# Aggiunge un nuovo evento
+funzione aggiungi_evento()
+    variabile titolo = campo_titolo.testo()
+    variabile data = campo_data.testo()
+    variabile note = campo_note.testo()
+    
+    se titolo == "" allora
+        grafica.avviso("Campo mancante", "Inserisci un titolo per l'evento.")
+        ritorna
+    fine
+    
+    se data == "" allora
+        data = tempo.formato_data()
+    fine
+    
+    db.inserisci("eventi", {
+        "titolo":    titolo,
+        "data":      data,
+        "note":      note,
+        "creato_il": tempo.data_ora()
+    })
+    
+    campo_titolo.imposta("")
+    campo_data.imposta("")
+    campo_note.imposta("")
+    aggiorna_lista()
+    grafica.messaggio("Successo", "Evento aggiunto con successo!")
+fine
+
+# Elimina l'ultimo evento
+funzione elimina_ultimo()
+    variabile conferma = grafica.conferma("Conferma", "Eliminare l'ultimo evento inserito?")
+    se conferma allora
+        variabile ultimo = db.interroga_uno("SELECT id FROM eventi ORDER BY id DESC LIMIT 1")
+        se ultimo != nulla allora
+            db.elimina("eventi", "id = ?", [ultimo["id"]])
+            aggiorna_lista()
+        altrimenti
+            grafica.avviso("Attenzione", "Nessun evento da eliminare.")
+        fine
+    fine
+fine
+
+# Esporta in file di testo
+funzione esporta_agenda()
+    variabile percorso = grafica.salva_file("Salva agenda")
+    se percorso != "" e percorso != nulla allora
+        variabile eventi = db.interroga("SELECT * FROM eventi ORDER BY data ASC")
+        variabile contenuto = "=== AGENDA PERSONALE ===\n"
+        contenuto = contenuto + "Esportata il: " + tempo.data_ora() + "\n\n"
+        per evento in eventi
+            contenuto = contenuto + "Data: " + testo(evento["data"]) + "\n"
+            contenuto = contenuto + "Titolo: " + testo(evento["titolo"]) + "\n"
+            se evento["note"] != nulla e evento["note"] != "" allora
+                contenuto = contenuto + "Note: " + testo(evento["note"]) + "\n"
+            fine
+            contenuto = contenuto + "─────────────────────\n"
+        fine
+        
+        importa file
+        file.scrivi(percorso, contenuto)
+        grafica.messaggio("Esportazione", "Agenda esportata in:\n" + percorso)
+    fine
+fine
+
+# ── Costruzione dell'interfaccia ──────────────────────────
+
+finestra = nuovo grafica.Finestra("Agenda Personale — Dante+", 700, 550)
+db = inizializza_db()
+
+# Cornice principale
+variabile cornice_principale = nuovo grafica.Cornice(finestra)
+cornice_principale.posiziona(fill="both", expand=vero, padx=10, pady=10)
+
+# Titolo
+variabile etichetta_titolo = nuovo grafica.Etichetta(cornice_principale, "📅 Agenda Personale Dante+")
+etichetta_titolo.carattere(["Arial", 16, "bold"])
+etichetta_titolo.posiziona(pady=10)
+
+# Cornice form
+variabile cornice_form = nuovo grafica.Cornice(cornice_principale)
+cornice_form.posiziona(fill="x", pady=5)
+
+# Campi input
+variabile et_titolo = nuovo grafica.Etichetta(cornice_form, "Titolo evento:")
+et_titolo.griglia(row=0, column=0, sticky="w", padx=5, pady=3)
+
+campo_titolo = nuovo grafica.CampoTesto(cornice_form)
+campo_titolo.griglia(row=0, column=1, sticky="ew", padx=5, pady=3)
+
+variabile et_data = nuovo grafica.Etichetta(cornice_form, "Data (gg/mm/aaaa):")
+et_data.griglia(row=1, column=0, sticky="w", padx=5, pady=3)
+
+campo_data = nuovo grafica.CampoTesto(cornice_form, tempo.formato_data())
+campo_data.griglia(row=1, column=1, sticky="ew", padx=5, pady=3)
+
+variabile et_note = nuovo grafica.Etichetta(cornice_form, "Note:")
+et_note.griglia(row=2, column=0, sticky="w", padx=5, pady=3)
+
+campo_note = nuovo grafica.CampoTesto(cornice_form)
+campo_note.griglia(row=2, column=1, sticky="ew", padx=5, pady=3)
+
+# Bottoni
+variabile cornice_bottoni = nuovo grafica.Cornice(cornice_principale)
+cornice_bottoni.posiziona(fill="x", pady=5)
+
+variabile btn_aggiungi = nuovo grafica.Bottone(cornice_bottoni, "➕ Aggiungi Evento", aggiungi_evento)
+btn_aggiungi.sfondo(grafica.VERDE)
+btn_aggiungi.posiziona(side="left", padx=5)
+
+variabile btn_elimina = nuovo grafica.Bottone(cornice_bottoni, "🗑 Elimina Ultimo", elimina_ultimo)
+btn_elimina.sfondo(grafica.ROSSO)
+btn_elimina.posiziona(side="left", padx=5)
+
+variabile btn_esporta = nuovo grafica.Bottone(cornice_bottoni, "💾 Esporta", esporta_agenda)
+btn_esporta.sfondo(grafica.AZZURRO)
+btn_esporta.posiziona(side="left", padx=5)
+
+variabile btn_aggiorna = nuovo grafica.Bottone(cornice_bottoni, "🔄 Aggiorna", aggiorna_lista)
+btn_aggiorna.posiziona(side="right", padx=5)
+
+# Area lista eventi
+variabile et_lista = nuovo grafica.Etichetta(cornice_principale, "📋 Eventi in agenda:")
+et_lista.posiziona(anchor="w")
+
+area_lista = nuovo grafica.AreaTesto(cornice_principale, 15, 70)
+area_lista.posiziona(fill="both", expand=vero, padx=5, pady=5)
+
+# Carica gli eventi esistenti
+aggiorna_lista()
+
+# Avvia l'interfaccia
+finestra.avvia()
+
+# Chiudi il database alla fine
+db.chiudi()
